@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python3 .github/update.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: commit the new version
         run: |
           git diff --quiet && { echo "already the latest release"; exit 0; }

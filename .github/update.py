@@ -4,6 +4,7 @@ Run by .github/workflows/update.yml. Uses only the standard library; the checksu
 release's clai-reopen-<version>-SHA256SUMS.txt.
 """
 import json
+import os
 import re
 import urllib.request
 from pathlib import Path
@@ -14,6 +15,10 @@ REPO = "ScherbakovMike/clai-reopen"
 def get(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": "clai-reopen-packaging",
                                                "Accept": "application/vnd.github+json"})
+    token = os.environ.get("GITHUB_TOKEN")
+    if token and url.startswith("https://api.github.com/"):
+        # runners share addresses, so anonymous API calls run out; not passed on to redirects
+        req.add_unredirected_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read()
 
