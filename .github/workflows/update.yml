@@ -1,0 +1,21 @@
+# Every six hours (and by hand): if clai-reopen has a newer release, point the package at it.
+name: update
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 .github/update.py
+      - name: commit the new version
+        run: |
+          git diff --quiet && { echo "already the latest release"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "clai-reopen $(python3 -c 'import json,re,pathlib as p; f=p.Path("bucket/clai-reopen.json"); print(json.loads(f.read_text())["version"] if f.exists() else re.search(r"version \"([^\"]+)\"", p.Path("Casks/clai-reopen.rb").read_text())[1])')"
+          git push
