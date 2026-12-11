@@ -1,12 +1,12 @@
 {
-    "version": "0.6.1",
+    "version": "0.6.2",
     "description": "Reopen the Claude Code, Codex and Antigravity CLI sessions that were open before a restart.",
     "homepage": "https://scherbakovmike.github.io/clai-reopen/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ScherbakovMike/clai-reopen/releases/download/v0.6.1/clai-reopen-0.6.1-windows-x64.zip",
-            "hash": "a7ee531dd769af0774917ad2b3922d005eb9edc8719ab6a5fe627eb5526cd5d0"
+            "url": "https://github.com/ScherbakovMike/clai-reopen/releases/download/v0.6.2/clai-reopen-0.6.2-windows-x64.zip",
+            "hash": "956233b7938670fab807af4cb9cb149bce52ee5ae4b3b5dcd9a983f5ad95f483"
         }
     },
     "extract_dir": "clai-reopen",
